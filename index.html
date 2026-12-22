@@ -1,0 +1,189 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGUILAR FF TOOL</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0b0b0e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 2px solid #ed2525;
+}
+
+h1 {
+  color: #ff3030;
+  margin: 0;
+  font-size: 28px;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.card {
+  background: #19191f;
+  padding: 18px;
+  margin-top: 18px;
+  border-radius: 12px;
+  border: 1px solid #303038;
+}
+
+h2 {
+  font-size: 17px;
+  color: #ff4545;
+}
+
+.setting {
+  margin: 22px 0;
+}
+
+.setting label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.value {
+  color: #ff4545;
+  font-weight: bold;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #ff3030;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #ed2525;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.secondary {
+  background: #303038;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 AGUILAR FF TOOL</h1>
+  <div class="subtitle">CONFIGURACIÓN Y PRECISIÓN</div>
+</header>
+
+<div class="card">
+  <h2>🎯 Sensibilidad</h2>
+  <p style="color:#aaa;font-size:12px">
+    Personaliza tus valores de sensibilidad.
+  </p>
+
+  <div id="settings"></div>
+
+  <button onclick="copySettings()">COPIAR CONFIGURACIÓN</button>
+  <button class="secondary" onclick="resetSettings()">RESTABLECER</button>
+</div>
+
+<div class="card">
+  <h2>📱 Información del proyecto</h2>
+  <p>Dispositivo: Android</p>
+  <p>Escala: 0 - 200</p>
+  <p>Proyecto: AGUILAR FF TOOL</p>
+  <p>Versión: 1.0 Beta</p>
+</div>
+
+<footer>
+  DESARROLLADO POR AGUILAR<br>
+  Herramienta de configuración. No modifica el juego.
+</footer>
+
+<script>
+const names = [
+  "General",
+  "Punto rojo",
+  "Mira 2X",
+  "Mira 4X",
+  "Mira francotirador",
+  "Vista libre"
+];
+
+const defaults = [150, 140, 130, 120, 80, 100];
+
+const container = document.getElementById("settings");
+
+names.forEach((name, i) => {
+  const div = document.createElement("div");
+  div.className = "setting";
+
+  div.innerHTML = `
+    <label>
+      <span>${name}</span>
+      <span class="value" id="value${i}">${defaults[i]}</span>
+    </label>
+    <input type="range" min="0" max="200"
+      value="${defaults[i]}" id="range${i}"
+      oninput="updateValue(${i})">
+  `;
+
+  container.appendChild(div);
+});
+
+function updateValue(i) {
+  document.getElementById("value" + i).textContent =
+    document.getElementById("range" + i).value;
+}
+
+function resetSettings() {
+  names.forEach((name, i) => {
+    document.getElementById("range" + i).value = defaults[i];
+    updateValue(i);
+  });
+}
+
+function copySettings() {
+  let result = "AGUILAR FF TOOL\n\n";
+
+  names.forEach((name, i) => {
+    result += name + ": " +
+      document.getElementById("range" + i).value + "\n";
+  });
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(result)
+      .then(() => alert("¡Configuración copiada!"))
+      .catch(() => alert(result));
+  } else {
+    alert(result);
+  }
+}
+</script>
+
+</body>
+</html>
